@@ -4,6 +4,8 @@ Static map of new building jobs by 2020 NTA and month (2010 to now, plus estimat
 
 Live at **https://nychousingmap.com** (Vercel; every push to `main` deploys).
 
+Data refreshes weekly: `.github/workflows/refresh-data.yml` runs every Monday at 11:00 UTC. It rebuilds `data/` with `--refresh`, runs `pipeline/check_data.py` (which fails if projects drop by more than 5%, neighborhoods go missing, or data cutoffs move backwards), checks that the site still builds, and pushes the new data to `main` if anything changed. You can also run it by hand from the Actions tab ("Refresh data" → Run workflow).
+
 ```bash
 uv run pipeline/build_data.py                 # new buildings + DOB NOW freshness layer
 uv run pipeline/build_data.py --stale-years 0 # never treat long-open jobs as abandoned
